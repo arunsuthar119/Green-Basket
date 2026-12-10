@@ -17,11 +17,13 @@ SECRET_KEY = os.environ.get(
 
 DEBUG = os.environ.get('DJANGO_DEBUG', 'False').lower() == 'true'
 
+
+# Allowed Hosts
 ALLOWED_HOSTS = [
     host.strip()
     for host in os.environ.get(
         'DJANGO_ALLOWED_HOSTS',
-        'localhost,127.0.0.1,green-basket-dy82.onrender.com'
+        'localhost,127.0.0.1,green-basket-1-9exp.onrender.com'
     ).split(',')
     if host.strip()
 ]
@@ -55,6 +57,8 @@ MIDDLEWARE = [
 # URL configuration
 ROOT_URLCONF = 'ptoject.urls'
 
+
+# Templates
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
@@ -70,6 +74,7 @@ TEMPLATES = [
         },
     },
 ]
+
 
 WSGI_APPLICATION = 'ptoject.wsgi.application'
 
@@ -136,7 +141,7 @@ CSRF_TRUSTED_ORIGINS = [
     origin.strip()
     for origin in os.environ.get(
         'DJANGO_CSRF_TRUSTED_ORIGINS',
-        'https://green-basket-dy82.onrender.com'
+        'https://green-basket-1-9exp.onrender.com'
     ).split(',')
     if origin.strip()
 ]
